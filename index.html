@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Living-Lab</title>
+    <!-- daisyui& Tailwind CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Sora:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- font awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      .sora-font {
+        font-family: "Sora", sans-serif;
+      }
+      .popular-grid > div {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        border-radius: 0.375rem;
+        height: 100%;
+      }
+      .popular-grid > div > div:first-child {
+        background: #f2e6cccb;
+        border-radius: 0.375rem;
+        width: 4rem;
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .popular-grid > div > div:first-child img { width: 3rem; height: 3rem; object-fit: contain; }
+      /* Footer: make logo appear white */
+      .footer-logo { filter: brightness(0) invert(1); -webkit-filter: brightness(0) invert(1); }
+      /* Footer social icons */
+      .footer-social a i { color: #ffffff; font-size: 1.25rem; transition: color .15s ease-in-out; }
+      .footer-social a:hover i { color: #f2e6cc; }
+    </style>
+     <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "secondary": "rgba(247, 207, 126, 1)",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="sora-font">
+    <header class="bg-base-100 bg-gradient-to-b from-[#FFFFFF] to-[#EFEBE3] ">
+        <!-- navigation Bar -->
+      <nav class="mt-5">
+        <div class="navbar">
+          <div class="navbar-start">
+            <div class="dropdown">
+              <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h8m-8 6h16"
+                  />
+                </svg>
+              </div>
+              <ul
+                tabindex="-1"
+                class="menu menu-sm dropdown-content  rounded-box z-1 mt-3 w-52 p-2"
+              >
+                <li><a>Product</a></li>
+                <li><a>Services</a></li>
+                <li><a>Contact us</a></li>
+              </ul>
+            </div>
+            <a class="btn btn-ghost text-xl"
+              ><img class="w-25 md:w-36 block" src="./c2-assets/logo-header.png" alt=""
+            /></a>
+          </div>
+          <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal px-1">
+              <li><a>Product</a></li>
+              <li><a>Services</a></li>
+              <li><a>Contact us</a></li>
+            </ul>
+          </div>
+          <div class="navbar-end space-x-2">
+            <a class="btn text-[#111111] border-none hidden lg:flex"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+                />
+              </svg>
+            </a>
+            <a class="btn text-[#111111] border-none hidden lg:flex"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="size-6"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
+                />
+              </svg>
+            </a>
+            <a class="btn text-[#111111] md:px-7">Login</a>
+            <a class="btn text-[#FFFFFF] text-xl bg-[#179800] rounded-lg"
+              >Register</a
+            >
+          </div>
+        </div>
+      </nav>
+        <!-- Hero content here -->
+      <section>
+            <div class="hero">
+  <div class="hero-content text-center">
+    <div class="max-w-4xl space-y-8">
+      <h1 class="text-[#111111] font-semibold  text-2xl md:text-5xl mb-0">Freshness <span class="text-[#179800]">You Can <br>
+Count On</span>, Prices You’ll Love!</h1>
+      <p class="text-[#111111] font-normal text-xl">
+        Shop your daily essentials at unbeatable prices. From fresh produce to pantry <br> staples, we’ve got you covered every day!
+      </p>
+      <img class="block" src="./c2-assets/hero-vegetables.png" alt="">
+    </div>
+  </div>
+</div>
+      </section>
+    </header>
+    <main class="relative">
+      <!-- services card -->
+       <section>
+        <div class="container mx-auto  py-10 space-y-5">
+          <h3 class="text-[#179800] px-8 text-2xl md:text-4xl font-semibold ">Services</h3>
+          <div class="grid grid-cols-1 justify-items-center lg:grid-cols-3 space-x-2 space-y-2">
+          <!-- card1 -->
+            <div class="bg-[#F2E6CC] rounded-lg max-w-md px-8 py-10 space-y-2">
+              <div class="text-center items-center space-y-3 bg-slate-100 w-28  rounded-full mx-auto p-4">
+                <img class="w-24 mx-auto" src="./c2-assets/service.png" alt="">
+              </div>
+               <div class="text-center space-y-2">
+                 <h5 class="text-2xl font-semibold">24/7 Services</h5>
+                <p class="text-[#111111] text-xl font-light
+">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt</p>
+               </div>
+              </div>
+              <!-- card2 -->
+               <div class="bg-[#F2E6CC] rounded-lg max-w-md px-8 py-10  space-y-2">
+              <div class="text-center items-center space-y-3 bg-slate-100 w-28  rounded-full mx-auto p-4">
+                <img class="w-24 mx-auto" src="./c2-assets/delivery.png" alt="">
+              </div>
+               <div class="text-center space-y-2">
+                 <h5 class="text-2xl font-semibold">Fast Delivery</h5>
+                <p class="text-[#111111] text-xl font-light
+">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt</p>
+               </div>
+              </div>
+              <!-- card3 -->
+                <div class="bg-[#F2E6CC] rounded-lg max-w-md px-8 py-10  space-y-2">
+              <div class="text-center items-center space-y-3 bg-slate-100 w-28  rounded-full mx-auto p-4">
+                <img class="w-24 mx-auto" src="./c2-assets/healthy.png" alt="">
+              </div>
+               <div class="text-center space-y-2">
+                 <h5 class="text-2xl font-semibold">Healthy Products </h5>
+                <p class="text-[#111111] text-xl font-light
+">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt</p>
+               </div>
+              </div>
+          </div>
+        </div>
+        </div>
+       </section>
+       <!-- popular products -->
+        <section class="py-20 px-20 bg-[#F2E6CC]">
+         <div class="container mx-auto space-y-3 ">
+           <h3 class=" text-[#179800] text-2xl md:text-4xl font-semibold md:px-48">Popular Products</h3>
+           <!-- card -->
+            <div class="md:flex md:justify-center space-x-3 space-y-2">
+              <div class=" rounded-lg shadow-lg max-w-sm bg-linear-to-br from-[#53DB3A] to-[#FFFFFF] relative overflow-hidden flex flex-col justify-center items-center">
+               <div class="px-6 py-6 space-y-3 z-10 ">
+                 <h5 class="text-[#FFFFFF] text-3xl font-bold">30% off</h5>
+                 <p class="text-[#111111] font-normal text-base">Discover a world of treats, toys, and essentials handpicked for </p>
+                 <button class="text-[#111111] bg-white rounded-sm px-3 py-2">Buy Now</button>
+               </div>
+               <div class="py-12">
+                 <img class="w-48 absolute right-1 bottom-0" src="./c2-assets/vegetable-offer.png" alt="">
+               </div>
+              </div>
+              <!-- multiple card -->
+               <div class="grid grid-cols-1 md:grid-cols-3 gap-3 auto-rows-fr popular-grid">
+                <!-- multiple card 1 -->
+                <div class="bg-[#FFFFFF] py-4 px-4 rounded-md flex items-center space-x-4 h-full">
+                  <div class="bg-[#F2E6CC] rounded-md px-1 py-1 w-16 h-16 flex items-center justify-center">
+                    <img src="./c2-assets/onion.png" alt="">
+                  </div>
+                 <div>
+                  <div>
+                     <div class="flex space-x-2 align-iteams items-center">
+                      <div class="rating">
+                     <input type="radio" name="rating-1" class="mask mask-star-2 bg-orange-400" aria-label="1 star" />
+                  </div>
+                  <h6>4.6</h6>
+                     </div>
+                    <h5 class="text-xl font-semibold">Onion 1 kg</h5>
+                    <p>$4.50</p>
+                  </div>
+                 </div>
+
+                </div>
+                <div class="bg-[#FFFFFF] py-4 px-4 max-w-2xs rounded-md flex space-x-4">
+                  <div class="bg-[#F2E6CC] rounded-md px-1 py-0w-16">
+                    <img src="./c2-assets/onion.png" alt="">
+                  </div>
+                 <div>
+                  <div>
+                     <div class="flex space-x-2 align-iteams items-center">
+                      <div class="rating">
+                     <input type="radio" name="rating-1" class="mask mask-star-2 bg-orange-400" aria-label="1 star" />
+                  </div>
+                  <h6>4.6</h6>
+                     </div>
+                    <h5 class="text-xl font-semibold">Onion 1 kg</h5>
+                    <p>$4.50</p>
+                  </div>
+                 </div>
+                </div>
+                <div class="bg-[#FFFFFF] py-4 px-4 max-w-2xs rounded-md flex space-x-4">
+                  <div class="bg-[#F2E6CC] rounded-md px-1 py-0w-16">
+                    <img src="./c2-assets/onion.png" alt="">
+                  </div>
+                 <div>
+                  <div>
+                     <div class="flex space-x-2 align-iteams items-center">
+                      <div class="rating">
+                     <input type="radio" name="rating-1" class="mask mask-star-2 bg-orange-400" aria-label="1 star" />
+                  </div>
+                  <h6>4.6</h6>
+                     </div>
+                    <h5 class="text-xl font-semibold">Onion 1 kg</h5>
+                    <p>$4.50</p>
+                  </div>
+                 </div>
+
+                </div>
+                 <div class="bg-[#FFFFFF] py-4 px-4 max-w-2xs rounded-md flex space-x-4">
+                  <div class="bg-[#F2E6CC] rounded-md px-1 py-0w-16">
+                    <img src="./c2-assets/onion.png" alt="">
+                  </div>
+                 <div>
+                  <div>
+                     <div class="flex space-x-2 align-iteams items-center">
+                      <div class="rating">
+                     <input type="radio" name="rating-1" class="mask mask-star-2 bg-orange-400" aria-label="1 star" />
+                  </div>
+                  <h6>4.6</h6>
+                     </div>
+                    <h5 class="text-xl font-semibold">Onion 1 kg</h5>
+                    <p>$4.50</p>
+                  </div>
+                 </div>
+
+                </div>
+                <div class="bg-[#FFFFFF] py-4 px-4 max-w-2xs rounded-md flex space-x-4">
+                  <div class="bg-[#F2E6CC] rounded-md px-1 py-0w-16">
+                    <img src="./c2-assets/onion.png" alt="">
+                  </div>
+                 <div>
+                  <div>
+                     <div class="flex space-x-2 align-iteams items-center">
+                      <div class="rating">
+                     <input type="radio" name="rating-1" class="mask mask-star-2 bg-orange-400" aria-label="1 star" />
+                  </div>
+                  <h6>4.6</h6>
+                     </div>
+                    <h5 class="text-xl font-semibold">Onion 1 kg</h5>
+                    <p>$4.50</p>
+                  </div>
+                 </div>
+                </div>
+                <div class="bg-[#FFFFFF] py-4 px-4 max-w-2xs rounded-md flex space-x-4">
+                  <div class="bg-[#F2E6CC] rounded-md px-1 py-0w-16">
+                    <img src="./c2-assets/onion.png" alt="">
+                  </div>
+                 <div>
+                  <div>
+                     <div class="flex space-x-2 align-iteams items-center">
+                      <div class="rating">
+                     <input type="radio" name="rating-1" class="mask mask-star-2 bg-orange-400" aria-label="1 star" />
+                  </div>
+                  <h6>4.6</h6>
+                     </div>
+                    <h5 class="text-xl font-semibold">Onion 1 kg</h5>
+                    <p>$4.50</p>
+                  </div>
+                 </div>
+
+                </div>
+                 <div class="bg-[#FFFFFF] py-4 px-4 max-w-2xs rounded-md flex space-x-4">
+                  <div class="bg-[#F2E6CC] rounded-md px-1 py-0w-16">
+                    <img src="./c2-assets/onion.png" alt="">
+                  </div>
+                 <div>
+                  <div>
+                     <div class="flex space-x-2 align-iteams items-center">
+                      <div class="rating">
+                     <input type="radio" name="rating-1" class="mask mask-star-2 bg-orange-400" aria-label="1 star" />
+                  </div>
+                  <h6>4.6</h6>
+                     </div>
+                    <h5 class="text-xl font-semibold">Onion 1 kg</h5>
+                    <p>$4.50</p>
+                  </div>
+                 </div>
+
+                </div>
+                <div class="bg-[#FFFFFF] py-4 px-4 max-w-2xs rounded-md flex space-x-4">
+                  <div class="bg-[#F2E6CC] rounded-md px-1 py-0w-16">
+                    <img src="./c2-assets/onion.png" alt="">
+                  </div>
+                 <div>
+                  <div>
+                     <div class="flex space-x-2 align-iteams items-center">
+                      <div class="rating">
+                     <input type="radio" name="rating-1" class="mask mask-star-2 bg-orange-400" aria-label="1 star" />
+                  </div>
+                  <h6>4.6</h6>
+                     </div>
+                    <h5 class="text-xl font-semibold">Onion 1 kg</h5>
+                    <p>$4.50</p>
+                  </div>
+                 </div>
+                </div>
+                <div class="bg-[#FFFFFF] py-4 px-4 max-w-2xs rounded-md flex space-x-4">
+                  <div class="bg-[#F2E6CC] rounded-md px-1 py-0w-16">
+                    <img src="./c2-assets/onion.png" alt="">
+                  </div>
+                 <div>
+                  <div>
+                     <div class="flex space-x-2 align-iteams items-center">
+                      <div class="rating">
+                     <input type="radio" name="rating-1" class="mask mask-star-2 bg-orange-400" aria-label="1 star" />
+                  </div>
+                  <h6>4.6</h6>
+                     </div>
+                    <h5 class="text-xl font-semibold">Onion 1 kg</h5>
+                    <p>$4.50</p>
+                  </div>
+                 </div>
+                </div>
+               </div>
+            </div>
+         </div>
+        </section>
+        <!-- offers -->
+         <section class="container mx-auto px-20 py-5 mb-70 md:mb-82">
+          <h3 class="text-[#179800] text-2xl md:text-4xl font-semibold md:px-32">Arrival & Offers</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-2 mt-6 md:flex md:justify-center md:pl-10 md:space-x-6">
+            <div class="md:flex md:justify-between bg-[#115414] max-w-3xl rounded-md pt-8 px-4">
+              <div class="space-y-8 pt-5">
+                <img src="./c2-assets/dawat-logo.png" alt="">
+                <button class="text-[#FFFFFF] font-normal text-xl md:text-2xl rounded-xl bg-[#63B76D] px-6 py-1">Cook Exotic Dishes</button>
+                <h3 class="text-[#FFFFFF] font-normal text-2xl md:text-4xl">UP to <span class="font-bold">20% OFF</span>
+                </h3>
+              </div>
+              <div>
+                <img src="./c2-assets/dawat-mock-up.png" alt="">
+              </div>
+            </div>
+            <div class="max-w-lg rounded-lg  px-5 bg-[#102861] md:flex md:justify-between pt-8">
+              <div class="space-y-5 pt-5">
+                <img src="./c2-assets/india-gate-logo.png" alt="">
+                <button class="text-[#FFFFFF] text-2xl font-normal bg-[#2A4D97] rounded-xl px-6 py-1">World’s No.1 Rice</button>
+                 <h3 class="text-[#FFFFFF] font-normal text-2xl md:text-4xl">UP to <span class="font-bold">20% OFF</span>
+                </h3>
+              </div>
+              <div>
+                <img src="./c2-assets/india-gate-mock-up.png" alt="">
+              </div>
+            </div>
+          </div>
+         </section>
+    </main>
+    <footer class="bg-[#179800] relative pt-38">
+  <div
+    class="border border-[#f2e6cc] bg-[#f6ecd5] w-full max-w-5xl mx-auto shadow-lg px-6 py-8 rounded-2xl
+           absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2
+           flex flex-col md:flex-row items-center gap-6 z-10">
+    <div class="flex-shrink-0">
+      <img src="./c2-assets/vegetable-busket.png" alt="">
+    </div>
+    <div class="flex-1 space-y-3 text-center md:text-left py-8">
+      <h3 class="text-[#111111] text-xl md:text-3xl font-semibold">
+        Get Grocery News!
+      </h3>
+      <p class="text-[#333] text-sm md:text-lg">
+        Exclusive training tips, tricks, product deals and more.
+      </p>
+
+      <form class=" items-center gap-3 space-y-3">
+        <input
+          type="email"
+          placeholder="Enter email..."
+          class="w-full sm:flex-1 border border-gray-200 rounded-lg px-4 py-3 outline-none"
+        />
+        <button
+          class="bg-[#179800] text-white px-6 py-3 rounded-lg font-medium">
+          Subscribe
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <div class="container mx-auto px-6 md:px-20 pb-10 pt-24 md:flex md:justify-between md:items-center gap-10">
+
+  
+    <div class="max-w-md space-y-4 md:w-1/3">
+      <img src="./c2-assets/logo-header.png" alt="logo" class="w-40">
+      <p class="text-[#ffffffb3] text-base md:text-lg">
+        Discover a world of treats, toys, and essentials handpicked for your furry friends
+      </p>
+    </div>
+
+   
+    <div class="space-y-3 md:w-1/3 md:pt-12">
+      <a class="block text-[#f2e6cc] text-lg" href="#">Product</a>
+      <a class="block text-[#f2e6cc] text-lg" href="#">Services</a>
+      <a class="block text-[#f2e6cc] text-lg" href="#">Contact us</a>
+    </div>
+
+    <div class="space-y-3 md:w-1/3 md:pt-12">
+      <h6 class="text-[#f2e6cc] text-lg">Follow Us</h6>
+      <div class="flex gap-5 text-white text-xl">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+  </body>
+</html>
